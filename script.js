@@ -235,6 +235,17 @@
     getRoots().forEach(r => walk(r.id, 1));
     return max;
   }
+  function getGenerations(){
+    const gens = [];
+    let level = getRoots();
+    while(level.length){
+      gens.push(level);
+      let next = [];
+      level.forEach(p => { next = next.concat(getChildren(p.id)); });
+      level = next;
+    }
+    return gens;
+  }
   function personById(id){ return state.people.find(p => p.id === id); }
 
   function displayName(p){
@@ -285,6 +296,7 @@
     totalCount.textContent = state.people.length;
     genCount.textContent = state.people.length ? maxDepth() : 0;
     renderLegend();
+    buildPrintReport();
   }
 
   function matchesSearch(person, q){
@@ -563,6 +575,84 @@
     applyTheme();
   });
 
+  /* ---------- Print report (A4) ---------- */
+  function buildPrintReport(){
+    const el = $("printReport");
+    el.innerHTML = "";
+    if(!state.people.length) return;
+
+    const h1 = document.createElement("h1");
+    h1.textContent = t("siteTitle");
+    el.appendChild(h1);
+
+    const meta = document.createElement("div");
+    meta.className = "print-meta";
+    meta.textContent = `${t("totalMembers")}: ${state.people.length}  —  ${t("generations")}: ${maxDepth()}`;
+    el.appendChild(meta);
+
+    const gens = getGenerations();
+    gens.forEach((gen, idx) => {
+      const title = document.createElement("div");
+      title.className = "print-gen-title";
+      title.textContent = `${t("generations")} ${idx + 1}`;
+      el.appendChild(title);
+
+      const list = document.createElement("div");
+      list.className = "print-list";
+
+      gen.forEach(p => {
+        const rc = relationColor(p);
+        const row = document.createElement("div");
+        row.className = "print-item";
+
+        if(p.photo){
+          const img = document.createElement("img");
+          img.className = "print-avatar";
+          img.style.borderColor = rc;
+          img.src = p.photo;
+          img.alt = displayName(p);
+          row.appendChild(img);
+        } else {
+          const fallback = document.createElement("div");
+          fallback.className = "print-avatar-fallback";
+          fallback.style.borderColor = rc;
+          fallback.textContent = p.gender === "female" ? "👩" : "👨";
+          row.appendChild(fallback);
+        }
+
+        const info = document.createElement("div");
+        info.className = "print-info";
+
+        const name = document.createElement("div");
+        name.className = "print-name";
+        name.textContent = displayName(p);
+
+        const relation = document.createElement("div");
+        relation.className = "print-relation";
+        relation.style.color = rc;
+        relation.textContent = displayRelation(p);
+
+        const parent = personById(p.parentId);
+        const sub = document.createElement("div");
+        sub.className = "print-sub";
+        const parts = [
+          `${t("birthYear")}: ${p.birthYear || t("notSet")}`,
+          `${t("gender")}: ${p.gender === "female" ? t("female") : t("male")}`
+        ];
+        if(parent) parts.push(`${t("parent")}: ${displayName(parent)}`);
+        sub.textContent = parts.join("  ·  ");
+
+        info.appendChild(name);
+        info.appendChild(relation);
+        info.appendChild(sub);
+        row.appendChild(info);
+        list.appendChild(row);
+      });
+
+      el.appendChild(list);
+    });
+  }
+
   /* ---------- PDF export ----------
      Uses the browser/OS native print feature only — no external libraries,
      no blob downloads. This is the most reliable method across devices,
@@ -582,6 +672,7 @@
   }
 
   pdfBtn.addEventListener("click", () => {
+    buildPrintReport();
     preparePrintTheme();
     if(isIOS()){
       showToast(t("iosPrintHint"), 6000);

@@ -352,13 +352,70 @@ main{ position: relative; z-index: 1; padding: 24px; max-width: 1400px; margin: 
 /* ============================================================
    Print / PDF fallback (used only if the JS PDF export fails)
    ============================================================ */
+/* ============================================================
+   Print report (A4) — clean, guaranteed-to-fit data list
+   ============================================================ */
+.print-report{ display: none; }
+
 @media print{
-  .topbar, .site-footer, .bg-rings, .toast{ display: none !important; }
+  @page{ size: A4; margin: 14mm; }
+
+  .topbar, .site-footer, .bg-rings, .toast,
+  .stats-bar, .legend, .tree-scroll, #emptyState{ display: none !important; }
+
   body{ background: #fff !important; color: #1e2a20 !important; }
-  .card{ box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
-  .card-del{ display: none !important; }
-  .tree-scroll{ overflow: visible !important; }
-  main{ padding: 0; }
+  main{ padding: 0; max-width: none; }
+
+  .print-report{ display: block !important; }
+
+  .print-report h1{
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 2px;
+    color: #1e2a20;
+  }
+  .print-report .print-meta{
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ddd;
+  }
+  .print-gen-title{
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: #1e2a20;
+    margin: 14px 0 6px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .print-list{ display: flex; flex-direction: column; }
+  .print-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e5e5e5;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-avatar, .print-avatar-fallback{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border-width: 2px;
+    border-style: solid;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+  .print-avatar-fallback{
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; background: #f4f4f4;
+  }
+  .print-info{ flex: 1; min-width: 0; }
+  .print-name{ font-family: var(--font-display); font-weight: 700; font-size: 12.5px; color: #1e2a20; }
+  .print-relation{ font-size: 10.5px; font-weight: 700; }
+  .print-sub{ font-size: 9.5px; color: #666; margin-top: 1px; }
 }
 
 @media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } }
