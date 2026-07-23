@@ -95,14 +95,16 @@
     </button>
   </section>
 
-  <div class="tree-scroll" id="treeScroll">
-    <ul class="tree" id="treeRoot"></ul>
+  <!-- Radial family tree with ornamental frame -->
+  <div class="tree-frame" id="treeFrame">
+    <span class="corner corner-tl">❋</span>
+    <span class="corner corner-tr">❋</span>
+    <span class="corner corner-bl">❋</span>
+    <span class="corner corner-br">❋</span>
+    <div class="tree-scroll" id="treeScroll">
+      <svg id="treeSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
   </div>
-
-  <!-- Print-only report: a clean A4 list of every person, grouped by generation.
-       Hidden on screen, shown only when printing (the visual tree is too wide
-       to reliably fit a printed page, so this guarantees all data is legible). -->
-  <div class="print-report" id="printReport"></div>
 </main>
 
 <footer class="site-footer">
@@ -238,6 +240,9 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- Print-only report: a clean A4 list of every person, grouped by generation -->
+<div class="print-report" id="printReport"></div>
 
 <script src="script.js"></script>
 </body>

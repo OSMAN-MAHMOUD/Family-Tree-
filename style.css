@@ -20,10 +20,12 @@
   --surface-2: #eef2ea;
   --text: #1e2a20;
   --text-dim: #5c6a5f;
-  --line: #cdd8cb;
+  --line: #b9c6b5;
   --card-bg: #ffffff;
   --card-border: #e2e9de;
   --overlay: rgba(20, 30, 20, 0.45);
+  --trunk: #8a6d4a;
+  --grass: #6fa85a;
 }
 
 [data-theme="dark"]{
@@ -32,10 +34,12 @@
   --surface-2: #212a20;
   --text: #edf1e9;
   --text-dim: #a3ada0;
-  --line: #37423a;
+  --line: #4a5648;
   --card-bg: #1c231c;
   --card-border: #2c362b;
   --overlay: rgba(0, 0, 0, 0.6);
+  --trunk: #6b5334;
+  --grass: #4a7a3c;
 }
 
 [data-color="green"]{ --accent: #2f7a52; --accent-dark: #1f5738; --accent-light: #e4f2e9; }
@@ -108,7 +112,6 @@ h1, h2, h3, .btn, .stat-num{ font-family: var(--font-display); }
   white-space: nowrap;
 }
 .btn:active{ transform: scale(0.96); }
-.btn[disabled]{ opacity: 0.6; cursor: wait; }
 .btn-primary{ background: var(--accent); color: #fff; box-shadow: var(--shadow-1); }
 .btn-primary:hover{ background: var(--accent-dark); }
 .btn-ghost{ background: var(--surface-2); color: var(--text); }
@@ -166,66 +169,66 @@ main{ position: relative; z-index: 1; padding: 24px; max-width: 1400px; margin: 
 .empty-state p{ margin-bottom: 18px; font-size: 14px; }
 
 /* ============================================================
-   Tree — pure CSS org-chart with connector lines
+   Radial tree — ornamental frame + SVG canvas
    ============================================================ */
-.tree-scroll{ overflow-x: auto; padding-bottom: 20px; }
-
-.tree, .tree ul{ display: flex; justify-content: center; list-style: none; }
-.tree{ padding-top: 10px; }
-
-.tree li{ display: flex; flex-direction: column; align-items: center; position: relative; padding: 32px 14px 0 14px; text-align: center; }
-
-.tree li::before, .tree li::after{
-  content: ''; position: absolute; top: 0; inset-inline-end: 50%; width: 50%; height: 22px; border-top: 2px solid var(--line);
-}
-.tree li::after{ inset-inline-end: auto; inset-inline-start: 50%; border-inline-start: 2px solid var(--line); }
-.tree li:only-child{ padding-top: 0; }
-.tree li:only-child::before, .tree li:only-child::after{ display: none; }
-.tree li:first-child::before{ border: none; }
-.tree li:last-child::after{ border: none; }
-.tree li:first-child::after{ border-start-start-radius: 10px; }
-.tree li:last-child::before{ border-inline-end: 2px solid var(--line); border-start-end-radius: 10px; }
-
-.tree ul::before{
-  content: ''; position: absolute; top: -22px; inset-inline-start: 50%; border-inline-start: 2px solid var(--line); width: 0; height: 22px;
-}
-.tree > li{ padding-top: 0; }
-.tree > li:only-child::before, .tree > li:only-child::after{ display:none; }
-
-/* ============================================================
-   Person card
-   ============================================================ */
-.person{ padding-top: 0; }
-
-.card{
-  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
-  padding: 14px 16px; width: 168px; box-shadow: var(--shadow-1); cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+.tree-frame{
   position: relative;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: 34px;
+  overflow: hidden;
 }
-.card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: var(--accent); }
-.card.highlight{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light), var(--shadow-2); }
-.card.dimmed{ opacity: 0.35; }
-
-.card-avatar{
-  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; background: var(--accent-light);
-  border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 26px; overflow: hidden;
-  transition: border-color var(--transition), background var(--transition);
+.tree-frame::before{
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  opacity: 0.35;
+  pointer-events: none;
 }
-.card-avatar img{ width: 100%; height: 100%; object-fit: cover; }
-
-.card-name{ font-family: var(--font-display); font-weight: 700; font-size: 15px; margin-bottom: 2px; }
-.card-relation{ font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 2px; transition: color var(--transition); }
-.card-age{ font-size: 11px; color: var(--text-dim); }
-
-.card-del{
-  position: absolute; top: -8px; inset-inline-end: -8px; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--card-border); color: #b6402f; font-size: 13px;
-  display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0;
-  transition: opacity var(--transition), transform var(--transition);
+.tree-frame::after{
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  opacity: 0.2;
+  pointer-events: none;
 }
-.card:hover .card-del{ opacity: 1; }
-.card-del:hover{ transform: scale(1.12); background: #fbe4e0; }
+.corner{
+  position: absolute;
+  font-size: 20px;
+  color: var(--accent);
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: none;
+}
+.corner-tl{ top: 6px; inset-inline-start: 6px; }
+.corner-tr{ top: 6px; inset-inline-end: 6px; }
+.corner-bl{ bottom: 6px; inset-inline-start: 6px; }
+.corner-br{ bottom: 6px; inset-inline-end: 6px; }
+
+.tree-scroll{
+  overflow: auto;
+  max-height: 78vh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+#treeSvg{ display: block; touch-action: pan-x pan-y pinch-zoom; }
+.tree-node-label{
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.tree-node{ cursor: pointer; }
+.tree-node:hover .tree-node-circle{ stroke-width: 2.5; }
 
 /* ============================================================
    Modals
@@ -301,16 +304,14 @@ main{ position: relative; z-index: 1; padding: 24px; max-width: 1400px; margin: 
 /* ============================================================
    Responsive breakpoints
    ============================================================ */
-
-/* Tablets */
 @media (max-width: 900px){
   .topbar{ gap: 10px; }
   .search-box input{ width: 160px; }
   .search-box input:focus{ width: 180px; }
   main{ padding: 18px; }
+  .tree-frame{ padding: 22px 14px; }
 }
 
-/* Large phones / small tablets */
 @media (max-width: 720px){
   .topbar{ padding: 12px 14px; }
   .brand-text h1{ font-size: 17px; }
@@ -321,13 +322,12 @@ main{ position: relative; z-index: 1; padding: 24px; max-width: 1400px; margin: 
   .btn-primary{ padding: 10px 14px; }
   .btn-primary span{ display: inline; }
   main{ padding: 14px; }
-  .card{ width: 140px; padding: 10px 10px; }
-  .card-avatar{ width: 54px; height: 54px; font-size: 22px; }
   .stats-bar{ gap: 14px; }
   .field-row{ flex-direction: column; gap: 14px; }
+  .tree-scroll{ max-height: 68vh; }
+  .corner{ font-size: 15px; }
 }
 
-/* Small phones */
 @media (max-width: 480px){
   .brand-icon{ font-size: 26px; }
   .brand-text h1{ font-size: 15px; }
@@ -337,21 +337,14 @@ main{ position: relative; z-index: 1; padding: 24px; max-width: 1400px; margin: 
   .search-box input{ width: 100px; font-size: 13px; }
   .search-box input:focus{ width: 120px; }
   .dropdown-menu{ min-width: 130px; }
-  .card{ width: 118px; padding: 8px 8px; border-radius: 14px; }
-  .card-avatar{ width: 44px; height: 44px; font-size: 18px; margin-bottom: 6px; }
-  .card-name{ font-size: 12.5px; }
-  .card-relation{ font-size: 10.5px; }
-  .card-age{ font-size: 9.5px; }
   .stat{ padding: 10px 18px; }
   .stat-num{ font-size: 20px; }
   .legend-chip{ font-size: 10px; padding: 4px 8px; }
   .modal{ padding: 16px; border-radius: 16px; }
   .toast{ font-size: 12px; padding: 10px 16px; }
+  .tree-frame{ padding: 18px 8px; }
 }
 
-/* ============================================================
-   Print / PDF fallback (used only if the JS PDF export fails)
-   ============================================================ */
 /* ============================================================
    Print report (A4) — clean, guaranteed-to-fit data list
    ============================================================ */
@@ -361,7 +354,7 @@ main{ position: relative; z-index: 1; padding: 24px; max-width: 1400px; margin: 
   @page{ size: A4; margin: 14mm; }
 
   .topbar, .site-footer, .bg-rings, .toast,
-  .stats-bar, .legend, .tree-scroll, #emptyState{ display: none !important; }
+  .stats-bar, .legend, .tree-frame, #emptyState{ display: none !important; }
 
   body{ background: #fff !important; color: #1e2a20 !important; }
   main{ padding: 0; max-width: none; }

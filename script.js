@@ -12,7 +12,7 @@
       dir: "rtl",
       siteTitle: "شجرة العائلة", siteSub: "كل جيل حلقة، وكل اسم جذر",
       searchPlaceholder: "ابحث عن اسم...", addPerson: "إضافة فرد",
-      downloadPdf: "تنزيل PDF", downloadingPdf: "جارٍ التجهيز...",
+      downloadPdf: "تنزيل PDF",
       totalMembers: "أفراد العائلة", generations: "الأجيال",
       emptyTitle: "لم تبدأ الشجرة بعد", emptyText: "أضف أول فرد من العائلة لتبدأ رسم الشجرة",
       footerText: "صُنع بحب لتوثيق تاريخ العائلة 🌳",
@@ -28,7 +28,6 @@
       confirmDeleteText: "هل أنت متأكد من حذف هذا الفرد؟ سيتم أيضًا حذف كل من يتفرع منه.",
       editPerson: "تعديل فرد",
       toastAdded: "تمت إضافة الفرد بنجاح", toastUpdated: "تم تحديث البيانات", toastDeleted: "تم الحذف",
-      toastPdfReady: "تم تنزيل ملف PDF بنجاح", toastPdfFailed: "تعذّر إنشاء PDF، جرّب نافذة الطباعة",
       iosPrintHint: "ستفتح نافذة الطباعة الآن: كبّر المعاينة بإصبعين لرؤية الصفحة كاملة، ثم اضغط أيقونة المشاركة ⬆️ واختر «حفظ في الملفات»",
       unknown: "غير معروف", notSet: "—",
       rel_grandfather: "الجد", rel_grandmother: "الجدة", rel_father: "الأب", rel_mother: "الأم",
@@ -41,7 +40,7 @@
       dir: "ltr",
       siteTitle: "Family Tree", siteSub: "Every generation a ring, every name a root",
       searchPlaceholder: "Search by name...", addPerson: "Add Person",
-      downloadPdf: "Download PDF", downloadingPdf: "Preparing...",
+      downloadPdf: "Download PDF",
       totalMembers: "Family Members", generations: "Generations",
       emptyTitle: "The tree hasn't started yet", emptyText: "Add the first family member to start drawing the tree",
       footerText: "Made with love to document family history 🌳",
@@ -57,7 +56,6 @@
       confirmDeleteText: "Are you sure you want to delete this person? All their descendants will also be deleted.",
       editPerson: "Edit Person",
       toastAdded: "Person added successfully", toastUpdated: "Details updated", toastDeleted: "Deleted",
-      toastPdfReady: "PDF downloaded successfully", toastPdfFailed: "Could not generate PDF, try the print dialog",
       iosPrintHint: "The print sheet is about to open: pinch open the preview to see the full page, then tap the Share icon ⬆️ and choose \"Save to Files\"",
       unknown: "Unknown", notSet: "—",
       rel_grandfather: "Grandfather", rel_grandmother: "Grandmother", rel_father: "Father", rel_mother: "Mother",
@@ -70,7 +68,7 @@
       dir: "ltr",
       siteTitle: "ገረብ ስድራቤት", siteSub: "ነፍሲ ወከፍ ወለዶ ሓንቲ ቀለቤት እያ",
       searchPlaceholder: "ስም ድለ...", addPerson: "ኣባል ወስኽ",
-      downloadPdf: "PDF ኣውርድ", downloadingPdf: "ይዳሎ ኣሎ...",
+      downloadPdf: "PDF ኣውርድ",
       totalMembers: "ኣባላት ስድራቤት", generations: "ወለዶታት",
       emptyTitle: "ገረብ ስድራቤት ገና ኣይጀመረን", emptyText: "ንምጅማር፡ ናይ መጀመርታ ኣባል ስድራቤት ወስኽ",
       footerText: "ብፍቕሪ ተሰሪሑ ንምዝካር ታሪኽ ስድራቤት 🌳",
@@ -86,7 +84,6 @@
       confirmDeleteText: "ብርግጽ ደዩ ክትድምስሶ ትደሊ? ኩሎም ደቁ እውን ክድምሰሱ እዮም።",
       editPerson: "ኣርም ኣባል",
       toastAdded: "ኣባል ብዓወት ተወሲኹ", toastUpdated: "ሓበሬታ ተሓዲሱ", toastDeleted: "ተሰሪዙ",
-      toastPdfReady: "PDF ብዓወት ወሪዱ", toastPdfFailed: "PDF ክፍጠር ኣይከኣለን፣ ናይ ሕትመት መስኮት ፈትን",
       iosPrintHint: "ናይ ሕትመት መስኮት ክፍቲ እዩ፡ ብኽልተ ኣጻብዕ መጋርያ ኣግፍሕ ምሉእ ገጽ ንምርኣይ፣ ደሓር ኣቲኮን መጋርያ ⬆️ ጠውቕ ከምኡውን \"ኣብ ፋይላት ኣቐምጥ\" ምረጽ",
       unknown: "ዘይፍለጥ", notSet: "—",
       rel_grandfather: "ኣቦሓጎ", rel_grandmother: "ዓባይ", rel_father: "ኣቦ", rel_mother: "ኣደ",
@@ -97,39 +94,18 @@
     }
   };
 
-  /* ---------- Relation colors (distinct per relation, gender-aware) ---------- */
+  /* ---------- Relation colors (distinct per relation) ---------- */
   const RELATION_COLORS = {
-    grandfather:      "#4a6fa5",
-    grandmother:       "#a5507c",
-    father:            "#2f7a52",
-    mother:            "#c1712f",
-    husband:           "#3d6b8c",
-    wife:              "#b0508f",
-    son:               "#2f8fd1",
-    daughter:          "#e0578f",
-    brother:           "#3aa1c9",
-    sister:            "#e07ba0",
-    uncle:             "#6a4fa0",
-    aunt:              "#a06a4f",
-    maternal_uncle:    "#4f9a8f",
-    maternal_aunt:     "#9a4f7a",
-    grandson:          "#5fb3e0",
-    granddaughter:     "#f08fb0",
-    cousin:            "#8a8a4f"
+    grandfather: "#4a6fa5", grandmother: "#a5507c", father: "#2f7a52", mother: "#c1712f",
+    husband: "#3d6b8c", wife: "#b0508f", son: "#2f8fd1", daughter: "#e0578f",
+    brother: "#3aa1c9", sister: "#e07ba0", uncle: "#6a4fa0", aunt: "#a06a4f",
+    maternal_uncle: "#4f9a8f", maternal_aunt: "#9a4f7a", grandson: "#5fb3e0",
+    granddaughter: "#f08fb0", cousin: "#8a8a4f"
   };
   function relationColor(person){
     return RELATION_COLORS[person.relation.key] || (person.gender === "female" ? "#b0508f" : "#4a6fa5");
   }
-  function hexToRgba(hex, alpha){
-    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  }
 
-  /* iOS (iPhone/iPad) does not auto-save downloaded files the way desktop/Android
-     browsers do — a triggered download link just opens a preview instead of
-     saving to a Downloads folder. We detect iOS and handle PDF export
-     differently there (open in a new tab + instruct the user to use the
-     Share button to save it). */
   function isIOS(){
     const ua = navigator.userAgent || "";
     const iOSDevice = /iPad|iPhone|iPod/.test(ua);
@@ -167,8 +143,8 @@
 
   /* ---------- DOM refs ---------- */
   const $ = (id) => document.getElementById(id);
-  const treeRoot = $("treeRoot");
-  const treeScroll = $("treeScroll");
+  const treeSvg = $("treeSvg");
+  const treeFrame = $("treeFrame");
   const emptyState = $("emptyState");
   const totalCount = $("totalCount");
   const genCount = $("genCount");
@@ -193,7 +169,6 @@
   const detailModalOverlay = $("detailModalOverlay");
   const toast = $("toast");
   const pdfBtn = $("downloadPdfBtn");
-  const pdfIcon = $("pdfIcon");
 
   /* ---------- i18n apply ---------- */
   function t(key){ return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key; }
@@ -257,6 +232,10 @@
     if(p.relation.key === "custom") return p.relation.custom || t("rel_custom");
     return t("rel_" + p.relation.key);
   }
+  function matchesSearch(person, q){
+    if(!q) return null;
+    return displayName(person).toLowerCase().includes(q.toLowerCase());
+  }
 
   /* ---------- Legend ---------- */
   function renderLegend(){
@@ -277,92 +256,203 @@
     });
   }
 
-  /* ---------- Render Tree ---------- */
+  /* ============================================================
+     Radial tree layout + SVG rendering
+     A single (or several) trunk(s) rise from the ground; each
+     generation fans outward across an upper arc, like a real tree
+     canopy — leaves furthest = latest generation.
+     ============================================================ */
+  const NS = "http://www.w3.org/2000/svg";
+  const ANGLE_START = 195;   // degrees — left edge of the fan
+  const ANGLE_END = 345;     // degrees — right edge of the fan
+  const R0 = 60;              // radius of the first generation (trunk length)
+  const RSTEP = 92;           // radial distance added per generation
+  const TRUNK_LEN = 46;
+  const PAD = 60;
+
+  function computeLayout(){
+    const leafMemo = new Map();
+    function leaves(id){
+      if(leafMemo.has(id)) return leafMemo.get(id);
+      const kids = getChildren(id);
+      const val = kids.length ? kids.reduce((s,k) => s + leaves(k.id), 0) : 1;
+      leafMemo.set(id, val);
+      return val;
+    }
+
+    const roots = getRoots();
+    const totalLeaves = roots.reduce((s,r) => s + leaves(r.id), 0) || 1;
+    const totalAngle = ANGLE_END - ANGLE_START;
+    const positions = new Map();
+
+    function place(node, depth, angleFrom, angleTo){
+      const angle = (angleFrom + angleTo) / 2;
+      const r = R0 + depth * RSTEP;
+      const rad = angle * Math.PI / 180;
+      positions.set(node.id, { x: Math.cos(rad) * r, y: Math.sin(rad) * r, depth, node });
+      const kids = getChildren(node.id);
+      if(kids.length){
+        const kidsLeaves = kids.map(k => leaves(k.id));
+        const sum = kidsLeaves.reduce((a,b) => a+b, 0);
+        let cursor = angleFrom;
+        kids.forEach((k, i) => {
+          const span = (angleTo - angleFrom) * (kidsLeaves[i] / sum);
+          place(k, depth + 1, cursor, cursor + span);
+          cursor += span;
+        });
+      }
+    }
+
+    let cursor = ANGLE_START;
+    roots.forEach(r => {
+      const span = totalAngle * (leaves(r.id) / totalLeaves);
+      place(r, 0, cursor, cursor + span);
+      cursor += span;
+    });
+
+    return positions;
+  }
+
+  function renderRadialTree(searchQuery){
+    treeSvg.innerHTML = "";
+    const positions = computeLayout();
+    if(!positions.size) return;
+
+    let minX = 0, maxX = 0, minY = 0;
+    positions.forEach(p => {
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y);
+    });
+
+    const topExtent = -minY; // distance from hub to the topmost node
+    const width = (maxX - minX) + PAD * 2;
+    const height = topExtent + PAD + TRUNK_LEN + PAD;
+    const originX = -minX + PAD;
+    const originY = topExtent + PAD; // hub position (where trunk meets the canopy)
+    const groundY = originY + TRUNK_LEN;
+
+    treeSvg.setAttribute("viewBox", `0 0 ${Math.max(width, 260)} ${Math.max(height, 260)}`);
+    treeSvg.setAttribute("width", Math.max(width, 260));
+    treeSvg.setAttribute("height", Math.max(height, 260));
+
+    const trunkColor = getComputedStyle(document.documentElement).getPropertyValue("--trunk").trim() || "#8a6d4a";
+    const grassColor = getComputedStyle(document.documentElement).getPropertyValue("--grass").trim() || "#6fa85a";
+    const lineColor = getComputedStyle(document.documentElement).getPropertyValue("--line").trim() || "#b9c6b5";
+
+    // trunk
+    const trunk = document.createElementNS(NS, "line");
+    trunk.setAttribute("x1", originX); trunk.setAttribute("y1", groundY);
+    trunk.setAttribute("x2", originX); trunk.setAttribute("y2", originY);
+    trunk.setAttribute("stroke", trunkColor);
+    trunk.setAttribute("stroke-width", "7");
+    trunk.setAttribute("stroke-linecap", "round");
+    treeSvg.appendChild(trunk);
+
+    // grass tufts
+    [-12, 0, 12].forEach((dx, i) => {
+      const blade = document.createElementNS(NS, "ellipse");
+      blade.setAttribute("cx", originX + dx);
+      blade.setAttribute("cy", groundY + 3);
+      blade.setAttribute("rx", 11);
+      blade.setAttribute("ry", 4);
+      blade.setAttribute("fill", grassColor);
+      blade.setAttribute("opacity", "0.85");
+      blade.setAttribute("transform", `rotate(${dx * 1.6} ${originX + dx} ${groundY + 3})`);
+      treeSvg.appendChild(blade);
+    });
+
+    // branch lines (parent -> child), drawn first so nodes sit on top
+    positions.forEach(p => {
+      const person = p.node;
+      const x2 = originX + p.x, y2 = originY + p.y;
+      let x1, y1;
+      if(person.parentId && positions.has(person.parentId)){
+        const pp = positions.get(person.parentId);
+        x1 = originX + pp.x; y1 = originY + pp.y;
+      } else {
+        x1 = originX; y1 = originY;
+      }
+      const mx = (x1 + x2) / 2;
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", `M ${x1} ${y1} Q ${mx} ${y1} ${x2} ${y2}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", lineColor);
+      path.setAttribute("stroke-width", "1.6");
+      treeSvg.appendChild(path);
+    });
+
+    // nodes
+    positions.forEach(p => {
+      const person = p.node;
+      const cx = originX + p.x, cy = originY + p.y;
+      const rc = relationColor(person);
+      const highlighted = searchQuery ? !!matchesSearch(person, searchQuery) : false;
+      const dimmed = searchQuery ? !matchesSearch(person, searchQuery) : false;
+
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "tree-node");
+      g.setAttribute("opacity", dimmed ? "0.28" : "1");
+      g.addEventListener("click", () => openDetailModal(person.id));
+
+      if(highlighted){
+        const ring = document.createElementNS(NS, "circle");
+        ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
+        ring.setAttribute("r", 13);
+        ring.setAttribute("fill", "none");
+        ring.setAttribute("stroke", rc);
+        ring.setAttribute("stroke-width", "2.5");
+        ring.setAttribute("opacity", "0.55");
+        g.appendChild(ring);
+      }
+
+      const circle = document.createElementNS(NS, "circle");
+      circle.setAttribute("class", "tree-node-circle");
+      circle.setAttribute("cx", cx); circle.setAttribute("cy", cy);
+      circle.setAttribute("r", highlighted ? 8 : 6.5);
+      circle.setAttribute("fill", rc);
+      circle.setAttribute("stroke", "#ffffff");
+      circle.setAttribute("stroke-width", "1.6");
+      g.appendChild(circle);
+
+      const angleRad = Math.atan2(p.y, p.x);
+      const labelR = 15;
+      const lx = cx + Math.cos(angleRad) * labelR;
+      const ly = cy + Math.sin(angleRad) * labelR;
+
+      const text = document.createElementNS(NS, "text");
+      text.setAttribute("class", "tree-node-label");
+      text.setAttribute("x", lx); text.setAttribute("y", ly);
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "middle");
+      text.setAttribute("fill", rc);
+      text.textContent = displayName(person);
+      g.appendChild(text);
+
+      treeSvg.appendChild(g);
+    });
+  }
+
+  /* ---------- Render (tree + stats + legend + print report) ---------- */
   function renderTree(searchQuery){
-    treeRoot.innerHTML = "";
     const roots = getRoots();
 
     if(state.people.length === 0){
       emptyState.classList.remove("hidden");
-      treeRoot.parentElement.classList.add("hidden");
+      treeFrame.classList.add("hidden");
       legend.classList.add("hidden");
+      treeSvg.innerHTML = "";
     } else {
       emptyState.classList.add("hidden");
-      treeRoot.parentElement.classList.remove("hidden");
+      treeFrame.classList.remove("hidden");
       legend.classList.remove("hidden");
-      roots.forEach(r => treeRoot.appendChild(buildNode(r, searchQuery)));
+      renderRadialTree(searchQuery);
     }
 
     totalCount.textContent = state.people.length;
     genCount.textContent = state.people.length ? maxDepth() : 0;
     renderLegend();
     buildPrintReport();
-  }
-
-  function matchesSearch(person, q){
-    if(!q) return null;
-    return displayName(person).toLowerCase().includes(q.toLowerCase());
-  }
-
-  function buildNode(person, searchQuery){
-    const li = document.createElement("li");
-    li.className = "person";
-
-    const card = document.createElement("div");
-    card.className = "card";
-    card.dataset.id = person.id;
-
-    if(searchQuery){
-      if(matchesSearch(person, searchQuery)) card.classList.add("highlight");
-      else card.classList.add("dimmed");
-    }
-
-    const rc = relationColor(person);
-
-    const avatar = document.createElement("div");
-    avatar.className = "card-avatar";
-    avatar.style.borderColor = rc;
-    avatar.style.background = hexToRgba(rc, 0.14);
-    if(person.photo){
-      const img = document.createElement("img");
-      img.src = person.photo; img.alt = displayName(person);
-      avatar.appendChild(img);
-    } else {
-      avatar.textContent = person.gender === "female" ? "👩" : "👨";
-    }
-
-    const name = document.createElement("div");
-    name.className = "card-name";
-    name.textContent = displayName(person);
-
-    const relation = document.createElement("div");
-    relation.className = "card-relation";
-    relation.style.color = rc;
-    relation.textContent = displayRelation(person);
-
-    const age = document.createElement("div");
-    age.className = "card-age";
-    age.textContent = person.birthYear ? person.birthYear : t("notSet");
-
-    const delBtn = document.createElement("button");
-    delBtn.className = "card-del"; delBtn.type = "button"; delBtn.innerHTML = "✕";
-    delBtn.addEventListener("click", (e) => { e.stopPropagation(); openDeleteModal(person.id); });
-
-    card.appendChild(delBtn);
-    card.appendChild(avatar);
-    card.appendChild(name);
-    card.appendChild(relation);
-    card.appendChild(age);
-    card.addEventListener("click", () => openDetailModal(person.id));
-    li.appendChild(card);
-
-    const children = getChildren(person.id);
-    if(children.length){
-      const ul = document.createElement("ul");
-      children.forEach(c => ul.appendChild(buildNode(c, searchQuery)));
-      li.appendChild(ul);
-    }
-    return li;
   }
 
   /* ---------- Toast ---------- */
@@ -568,11 +658,13 @@
     if(!btn) return;
     state.color = btn.dataset.color;
     applyColor();
+    renderTree($("searchInput").value.trim());
   });
 
   $("themeToggle").addEventListener("click", () => {
     state.theme = state.theme === "light" ? "dark" : "light";
     applyTheme();
+    renderTree($("searchInput").value.trim());
   });
 
   /* ---------- Print report (A4) ---------- */
@@ -653,12 +745,7 @@
     });
   }
 
-  /* ---------- PDF export ----------
-     Uses the browser/OS native print feature only — no external libraries,
-     no blob downloads. This is the most reliable method across devices,
-     especially iPhone/iPad where JS-triggered file downloads are unreliable.
-     On iOS: Print → pinch open on the preview thumbnail to see the full PDF →
-     tap the Share icon → "Save to Files". */
+  /* ---------- PDF export (native print — most reliable across devices) ---------- */
   function preparePrintTheme(){
     const original = document.documentElement.getAttribute("data-theme");
     document.documentElement.setAttribute("data-theme", "light");
@@ -667,7 +754,6 @@
       window.removeEventListener("afterprint", restore);
     };
     window.addEventListener("afterprint", restore);
-    // Safety net in case 'afterprint' doesn't fire (some mobile browsers)
     setTimeout(restore, 15000);
   }
 
@@ -675,11 +761,9 @@
     buildPrintReport();
     preparePrintTheme();
     if(isIOS()){
-      showToast(t("iosPrintHint"), 6000);
+      showToast(t("iosPrintHint") || "", 6000);
     }
-    // window.print() must be called synchronously within the click handler —
-    // any delay (setTimeout, awaited promise, etc.) causes iOS Safari to
-    // silently ignore the call because it loses the "user gesture" context.
+    // Must be synchronous with the click — any delay makes iOS Safari ignore it.
     window.print();
   });
 
@@ -690,6 +774,15 @@
       closeDeleteModal();
       detailModalOverlay.classList.remove("open");
     }
+  });
+
+  /* ---------- Resize: re-layout the radial tree responsively ---------- */
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if(state.people.length) renderRadialTree($("searchInput").value.trim());
+    }, 200);
   });
 
   /* ---------- Init ---------- */
